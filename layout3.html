@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Jonesboro</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Material+Icons+Outlined&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#ec4899", // Vibrant pink from the design
+            "background-light": "#ffffff",
+            "background-dark": "#0f172a",
+            accent: "#6366f1", // Purple-blue from the design
+          },
+          fontFamily: {
+            display: ["'Plus Jakarta Sans'", "sans-serif"],
+            serif: ["'Playfair Display'", "serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.75rem",
+            'xl': '1.5rem',
+            '2xl': '2.5rem',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+    }
+
+    .scroll-hide::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body
+  class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+  <header
+    class="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex justify-between items-center transition-all duration-300 glass-card border-b border-slate-200/50 dark:border-slate-800/50">
+    <div class="flex items-center space-x-2">
+      <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">J</div>
+      <span class="text-xl font-extrabold tracking-tight">Jonesboro</span>
+    </div>
+    <nav class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-wider">
+      <a class="hover:text-primary transition-colors" href="#">Home</a>
+      <a class="hover:text-primary transition-colors" href="#">About</a>
+      <a class="hover:text-primary transition-colors" href="#">Events</a>
+      <a class="hover:text-primary transition-colors" href="#">Venues</a>
+      <a class="hover:text-primary transition-colors" href="#">Gallery</a>
+    </nav>
+    <div class="flex items-center space-x-4">
+      <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+        <span class="material-icons-outlined">search</span>
+      </button>
+      <button
+        class="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity">
+        BOOK NOW
+      </button>
+    </div>
+  </header>
+  <section class="relative h-screen min-h-[800px] flex flex-col justify-end overflow-hidden">
+    <img alt="Lunar New Year Festival Scene" class="absolute inset-0 w-full h-full object-cover"
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYuiv9shpjHwKQpyTMeic4yG7A810l4Bn_0_CGgkjeTmJ4rHof7HAz73twUniOxrNYi4IOTOYBEZ-wScItIEcei6wM8JcebYp661iL5jVkNeTWKD6DDhhUfeSjBavx31A_toCymYVgGYTK_t2GI4TZj0-hC2wfoqdjiW1peCrpoUdlGtVUoKqxlVwf5y86f3JLMHJ20d4EqBOd6RqeGfEq6ZzlpeKphqM7Bp2l6i_aJ6Q9qd0G_qmSSqTTxaSeNOHaOOve2p1VD8z9" />
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="relative z-10 container mx-auto px-6 pb-24 lg:pb-32">
+      <div class="max-w-3xl">
+        <span
+          class="inline-block bg-white/20 backdrop-blur text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-4">February
+          14 &amp; 15, 2026</span>
+        <h1 class="text-7xl lg:text-9xl font-extrabold text-white mb-6 leading-none">Lunar New Year <br /><span
+            class="text-primary italic font-serif">2026</span></h1>
+        <p class="text-xl text-slate-200 mb-8 max-w-xl leading-relaxed">
+          Step into the Year of the Horse. Join us for an unforgettable celebration of heritage, light, and community in
+          the heart of Jonesboro.
+        </p>
+        <div class="flex space-x-4">
+          <button class="bg-primary text-white px-8 py-4 rounded-full font-bold flex items-center group">
+            LEARN MORE <span
+              class="material-icons-outlined ml-2 transition-transform group-hover:translate-x-1">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl z-20">
+      <div
+        class="bg-accent text-white p-6 rounded-3xl shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="flex items-center space-x-4 shrink-0">
+          <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
+            <span class="material-icons-outlined">event_upcoming</span>
+          </div>
+          <div>
+            <p class="text-xs uppercase font-bold tracking-tighter opacity-80">Next Major Event</p>
+            <p class="text-xl font-bold">Lunar New Year</p>
+          </div>
+        </div>
+        <div class="flex gap-4 lg:gap-8 items-center">
+          <div class="text-center">
+            <span class="block text-3xl font-black">27</span>
+            <span class="text-[10px] uppercase font-bold opacity-70">Days</span>
+          </div>
+          <div class="text-center">
+            <span class="block text-3xl font-black">01</span>
+            <span class="text-[10px] uppercase font-bold opacity-70">Hrs</span>
+          </div>
+          <div class="text-center">
+            <span class="block text-3xl font-black">34</span>
+            <span class="text-[10px] uppercase font-bold opacity-70">Min</span>
+          </div>
+          <div class="text-center">
+            <span class="block text-3xl font-black">41</span>
+            <span class="text-[10px] uppercase font-bold opacity-70">Sec</span>
+          </div>
+        </div>
+        <div class="flex items-center space-x-3 text-right">
+          <span class="material-icons-outlined text-white/60">location_on</span>
+          <p class="text-sm font-medium leading-tight">1180 Southlake Cir.<br />Jonesboro, GA 30260</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bg-accent py-12">
+    <div class="container mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="flex items-center justify-center space-x-4 text-white">
+        <span class="material-icons-outlined text-4xl opacity-50">celebration</span>
+        <span class="text-sm font-bold uppercase tracking-widest">Festivals</span>
+      </div>
+      <div class="flex items-center justify-center space-x-4 text-white border-l border-white/10">
+        <span class="material-icons-outlined text-4xl opacity-50">theater_comedy</span>
+        <span class="text-sm font-bold uppercase tracking-widest">Culture</span>
+      </div>
+      <div class="flex items-center justify-center space-x-4 text-white border-l border-white/10">
+        <span class="material-icons-outlined text-4xl opacity-50">restaurant</span>
+        <span class="text-sm font-bold uppercase tracking-widest">Dining</span>
+      </div>
+      <div class="flex items-center justify-center space-x-4 text-white border-l border-white/10">
+        <span class="material-icons-outlined text-4xl opacity-50">local_activity</span>
+        <span class="text-sm font-bold uppercase tracking-widest">Experiences</span>
+      </div>
+    </div>
+  </section>
+  <section class="py-24 bg-slate-50 dark:bg-slate-900/50 overflow-hidden">
+    <div class="container mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="relative">
+          <div class="absolute -top-12 -left-12 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+          <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl">
+            <img alt="Community Storytelling" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsj40kaEBHoFgUE_phDqNmWn3MfrH0hXjqy0c00bFfR0oGCUvS1jyOyovrruanYdReX_Jr0ZEk4kc_rD1VXPXMYAErpiGobjXbwQMO3o4hh4V50VraQOmaKFvFIjjz8WRIOQ15mq2oJfbVuGT3KVvRfCzCTZP9ennyC5PWzmiR6pjmfBtpphYMiiXxQw56i-kgMjKgEfACqVNoI19a1y37ZbSX3cXvvZuLp16VPCGn9rJO37g3tzd5Ya7tOnfvt0kPG7JIdYl26G_j" />
+          </div>
+          <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-accent/20 rounded-2xl -z-10 rotate-12"></div>
+        </div>
+        <div>
+          <h2 class="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">The Spirit of <br /><span
+              class="text-primary">Jonesboro</span></h2>
+          <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+            Beyond the skyline lies a community vibrating with energy. From the aromatic stalls of our night markets to
+            the quiet majesty of our public parks, Jonesboro isn't just a destination—it's a collection of stories
+            waiting
+            to be told.
+          </p>
+          <div class="flex flex-col space-y-6">
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                <span class="material-icons-outlined">psychology_alt</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Rich Heritage</h4>
+                <p class="text-slate-500">Explore generations of history through our curated local museums.</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent shrink-0">
+                <span class="material-icons-outlined">groups</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Diverse Community</h4>
+                <p class="text-slate-500">A melting pot of cultures that makes every visit unique.</p>
+              </div>
+            </div>
+          </div>
+          <button
+            class="mt-10 px-8 py-3 border-2 border-primary text-primary font-bold rounded-full hover:bg-primary hover:text-white transition-all">
+            DISCOVER OUR STORY
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-24">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <h2 class="text-4xl font-extrabold mb-2">Upcoming Events</h2>
+          <p class="text-slate-500">Don't miss out on the most anticipated moments in our city.</p>
+        </div>
+        <div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-full">
+          <button class="px-6 py-2 bg-primary text-white rounded-full text-sm font-bold">FEBRUARY</button>
+          <button class="px-6 py-2 text-slate-500 text-sm font-bold hover:text-primary">MARCH</button>
+          <button class="px-6 py-2 text-slate-500 text-sm font-bold hover:text-primary">MAY</button>
+        </div>
+      </div>
+      <div class="space-y-6">
+        <div
+          class="group bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 p-4 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col lg:flex-row gap-8">
+          <div class="w-full lg:w-72 h-48 rounded-2xl overflow-hidden shrink-0">
+            <img alt="Lunar New Year Banner"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRrvrhU4Dw0ZtF_HL7MnRTwQ4ooe2UCJDvL1OjEVsTdqUh-hk4kuSIdfKQgP1_TFV86k_A-g6xHSqj1vvAIs9JOASwgYLVSJvKz8Dwx3UWg-8_exz_xgqB1p3wixyk7bPsLsHLcKSEHyUw8nKFD2SKM7gWywtXTBE1kt-eyvLp_8OZQtEaw72lXg9nYhDN0NOVaqn4tix6IQpDL9QIug7CvD8g5LsQYGR4H5I3oE2lkuxhNgw9DMWpgYld6r1qGzec2RJzWkr7_eCd" />
+          </div>
+          <div class="flex-grow flex flex-col justify-center">
+            <div class="flex items-center space-x-4 mb-2 text-sm font-bold">
+              <span class="text-primary flex items-center"><span
+                  class="material-icons-outlined text-sm mr-1">calendar_today</span> February 14 &amp; 15, 2026</span>
+              <span class="text-slate-400">|</span>
+              <span class="text-slate-500 flex items-center"><span
+                  class="material-icons-outlined text-sm mr-1">location_on</span> Jonesboro Center Exhibition
+                Hall</span>
+              <span class="text-slate-400">|</span>
+              <span class="text-slate-500 flex items-center"><span
+                  class="material-icons-outlined text-sm mr-1">schedule</span> 10:00 AM - 12:00 AM</span>
+            </div>
+            <h3 class="text-2xl font-extrabold mb-3">Lunar New Year</h3>
+            <p class="text-slate-500 dark:text-slate-400 max-w-2xl mb-6">
+              Celebrate the Year of the Horse with vibrant energy, heart-felt blessings, and the joy of sharing a
+              meaningful moment. Join us for traditional performances, street food, and fireworks.
+            </p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tight">City of
+                  Jonesboro Hosted</span>
+              </div>
+              <button
+                class="bg-primary text-white px-6 py-2 rounded-full font-bold text-sm flex items-center group-hover:bg-primary/90 transition-colors">
+                LEARN MORE <span class="material-icons-outlined ml-2 text-sm">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="group bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 p-4 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col lg:flex-row gap-8">
+          <div class="w-full lg:w-72 h-48 rounded-2xl overflow-hidden shrink-0">
+            <img alt="Black History Month"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5YedTXbIYafU4hwcQBP5hM55_bZFPnKtdnX4xEpA0iiH_nu8exKHNxapNhKfluV3CSjxAVx8DafnYYho7uTA4ZYizSibvt7Xi4h17xIDsL8p940R1YAYG0QyzFsVFWN6ZhhtvAhZ3_y-sx8LHk_wQynBpDB3VItL6uoW8vt_Qk747t74mU-8gDZ-HMmcMAJMekTAUsmonk3sgSRh-R0EbPIlxCfVAWO_gDGZR4c26IB9lzOV6wFTmSVbZRLzRWiMxJ0ox_XYMYM4U" />
+          </div>
+          <div class="flex-grow flex flex-col justify-center">
+            <div class="flex items-center space-x-4 mb-2 text-sm font-bold">
+              <span class="text-primary flex items-center"><span
+                  class="material-icons-outlined text-sm mr-1">calendar_today</span> February 1-28, 2026</span>
+              <span class="text-slate-400">|</span>
+              <span class="text-slate-500 flex items-center"><span
+                  class="material-icons-outlined text-sm mr-1">location_on</span> Various Venues</span>
+            </div>
+            <h3 class="text-2xl font-extrabold mb-3">Black History Month</h3>
+            <p class="text-slate-500 dark:text-slate-400 max-w-2xl mb-6">
+              A time of reflection, celebration, and honor—recognizing the achievements, resilience, and cultural
+              contributions through history, art, and community events that inspire us all.
+            </p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-tight">Jonesboro
+                  Community Arts</span>
+              </div>
+              <button
+                class="bg-primary text-white px-6 py-2 rounded-full font-bold text-sm flex items-center group-hover:bg-primary/90 transition-colors">
+                LEARN MORE <span class="material-icons-outlined ml-2 text-sm">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-24 bg-slate-50 dark:bg-slate-900">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl font-extrabold mb-12">City Leadership</h2>
+      <div class="flex flex-col items-center mb-16">
+        <div class="w-40 h-40 rounded-full border-4 border-primary p-1 mb-4">
+          <img alt="John Lampl" class="w-full h-full object-cover rounded-full"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWQoPt-wywnyjl8GUyHKyOcsnqUZvo11LsEnIjpwX3QPFyXUUYHxVgX2Vxnix1PxJELmu7shACmPVt7gD7vyhUenRoe7RowIbBXtSamOFzdMrtM1X21LvVM_q_RofGISIqG_Q8UuiknYPdNef-dyQkzvEhNSj68yW_q-qw9ZMipWk0lXbV5PE5s3G8FDwfZClFhbGuhYw9FaJZkpQQKuIpa9dTe8wzK4aDqD2G7W07PuXiuU__XzWcDQIMVLlY36Iia6EQTiDxGXQA" />
+        </div>
+        <h3 class="text-xl font-bold">Lorem ispum</h3>
+        <p class="text-slate-500 text-sm font-semibold uppercase tracking-widest mt-1">Mayor</p>
+        <div class="flex space-x-4 mt-3">
+          <span class="material-icons-outlined text-primary text-xl cursor-pointer">phone</span>
+          <span class="material-icons-outlined text-primary text-xl cursor-pointer">email</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 max-w-5xl mx-auto">
+        <div class="text-center">
+          <img alt="Khoa Vuong"
+            class="w-24 h-24 rounded-full mx-auto mb-4 grayscale hover:grayscale-0 transition-all cursor-pointer"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD72QBO-W0U2k5h-tBzaciWcmRF4QrYjkH0nSSczpLSSzVQph2oSIsGazUg8IqPEwTSwx2ufc6Phe1qUwGpDAUSbpIqCBLOQxPChvjSBi55BSP1HZnRWH8_G1TkA4ksal-NPJ5yX69KdB4XV7Y03OpIAAXt4Rxn6lnHTQbNOXxDt0BZDb-fywVkeT7-nraU1r-sXW-YOHlKxt3wwJBdWD9xa5tnpa0p3UAbOqWmGCgOI8hL663Nbp0fPI879fhFe45-FBQh0qGtNgQQ" />
+          <h4 class="font-bold">Lorem ispum</h4>
+          <div class="flex justify-center space-x-2 mt-2 opacity-50">
+            <span class="material-icons-outlined text-sm">phone</span>
+            <span class="material-icons-outlined text-sm">email</span>
+          </div>
+        </div>
+        <div class="text-center">
+          <img alt="Leadership"
+            class="w-24 h-24 rounded-full mx-auto mb-4 grayscale hover:grayscale-0 transition-all cursor-pointer"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOlB6ZgmcTx6ODJpP4kYoY5Dg06Hr5k-NQl9LVXoZ0OU4LoYTpTeID0lauidNt8uS1ICvPXHRzSG8efE0uzZOiGNmMqBEi18xlzPDG0VUMmInamAwDnw0XOu-gtwcUBqWKK_YrN6UGZVTPPoeGIgDJcRx72dR7EfQH3tcK3bgrMKbGmg9uXtcfnnKvNXwVcdzVY96WaBuUBLG748sxb-cMwxyeAC0FQS2wxDKHcRU8BHXyHjJMK6qaQ1advJSy6jgDrFdk2WsppEv9" />
+          <h4 class="font-bold">Lorem ispum</h4>
+          <div class="flex justify-center space-x-2 mt-2 opacity-50">
+            <span class="material-icons-outlined text-sm">phone</span>
+            <span class="material-icons-outlined text-sm">email</span>
+          </div>
+        </div>
+        <div class="text-center">
+          <img alt="Lana J. Labay"
+            class="w-24 h-24 rounded-full mx-auto mb-4 grayscale hover:grayscale-0 transition-all cursor-pointer"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJByjfppxe2X8rysKIrzoSPPWwzP68V0ctTKnOn21uWcH2IAueGSBrb5SQByIZwTTvnkRz-S7HC3WBVjvP2IFPj49txn5ZnpWHjcIyaP-ECXInH1PJstDwzecT7XHqSIRAd543bntHI8CnM_srEWYpB3fzv206XSlXetzu6gNgxTkRvKWLoJZRu_BLl76z_w3LRqlb8nkj2IInY0ecli0zCIA2_C7_47AiXYKVtVTao1WAOueCuyuMD09I4pG4IaJrCj1JmI2G0j5G" />
+          <h4 class="font-bold">Lorem ispum</h4>
+          <div class="flex justify-center space-x-2 mt-2 opacity-50">
+            <span class="material-icons-outlined text-sm">phone</span>
+            <span class="material-icons-outlined text-sm">email</span>
+          </div>
+        </div>
+        <div class="text-center">
+          <img alt="Wayne Collins"
+            class="w-24 h-24 rounded-full mx-auto mb-4 grayscale hover:grayscale-0 transition-all cursor-pointer"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSs4PFkomca-2SVTnpfAhq3Z8nLmkkf3EbeUDTibYL9Xe-GhZB3I-38Jut7-yuYka8VXOmfyt9fnWJChB8Oov1bdIudBu4bEEqslaXm88_po7bizBq11eGgBMNheV5fXJPQfG1e7SfhImSU71sjwn8-qY2GbSKoiQW3pzfV2ioORO9Z3RucLz3dC-WrGVU_0DnDFYGtTOdEFp6kut6i5pbazQWEBd1bP2VCu8Z9IgqPM4eGGZkDdB6cGg3ZeCH0NFHHXThp_Cd24Sd" />
+          <h4 class="font-bold">Lorem ispum</h4>
+          <div class="flex justify-center space-x-2 mt-2 opacity-50">
+            <span class="material-icons-outlined text-sm">phone</span>
+            <span class="material-icons-outlined text-sm">email</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-24 bg-accent relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-1/2 h-full opacity-10">
+      <span class="material-icons-outlined text-[400px]">format_quote</span>
+    </div>
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="flex flex-col lg:flex-row items-center gap-16">
+        <div class="lg:w-1/2">
+          <span class="text-white/60 font-bold uppercase tracking-widest text-sm">Testimonials</span>
+          <h2 class="text-4xl lg:text-5xl font-extrabold text-white mt-2 mb-8 leading-tight">What Our Residents
+            <br />Are Saying
+          </h2>
+          <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20">
+            <div class="flex text-yellow-400 mb-4">
+              <span class="material-icons-outlined">star</span>
+              <span class="material-icons-outlined">star</span>
+              <span class="material-icons-outlined">star</span>
+              <span class="material-icons-outlined">star</span>
+              <span class="material-icons-outlined">star</span>
+            </div>
+            <p class="text-xl italic text-white mb-6">"An unforgettable experience from start to finish. Every detail
+              was executed flawlessly. The sense of community during the Lunar New Year event was truly heartwarming."
+            </p>
+            <div class="flex items-center space-x-3">
+              <div class="w-12 h-12 rounded-full bg-slate-300"></div>
+              <div>
+                <p class="font-bold text-white">Lorem ispum</p>
+                <p class="text-white/60 text-sm">Jonesboro Resident</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex space-x-4 mt-8">
+            <button
+              class="w-12 h-12 rounded-full border-2 border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-accent transition-colors">
+              <span class="material-icons-outlined">west</span>
+            </button>
+            <button
+              class="w-12 h-12 rounded-full border-2 border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-accent transition-colors">
+              <span class="material-icons-outlined">east</span>
+            </button>
+          </div>
+        </div>
+        <div class="lg:w-1/2 flex justify-center">
+          <div class="relative w-80 h-80 lg:w-[500px] lg:h-[500px]">
+            <div class="absolute inset-0 bg-white/10 rounded-full animate-pulse"></div>
+            <div class="absolute inset-8 bg-white/20 rounded-full animate-pulse" style="animation-delay: 1s"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <button
+                class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-accent shadow-2xl hover:scale-110 transition-transform">
+                <span class="material-icons-outlined text-4xl">play_arrow</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="bg-slate-900 text-white py-24 border-t border-slate-800">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div class="space-y-6">
+          <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">M
+            </div>
+            <span class="text-xl font-extrabold tracking-tight">Jonesboro</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            The official tourism and community hub for the city of Jonesboro. Experience the best our region has to
+            offer.
+          </p>
+          <div class="flex space-x-4">
+            <a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+              href="#">
+              <span class="material-icons-outlined text-sm">facebook</span>
+            </a>
+            <a class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors"
+              href="#">
+              <span class="material-icons-outlined text-sm">camera_alt</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 uppercase text-xs tracking-[0.2em]">Quick Links</h4>
+          <ul class="space-y-4 text-slate-400 text-sm">
+            <li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Events Calendar</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Event Venues</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Contact Support</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 uppercase text-xs tracking-[0.2em]">Contact</h4>
+          <ul class="space-y-4 text-slate-400 text-sm">
+            <li class="flex items-start space-x-3">
+              <span class="material-icons-outlined text-primary text-sm">location_on</span>
+              <span>1500 Jonesboro Rd, Jonesboro, GA 30260</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <span class="material-icons-outlined text-primary text-sm">phone</span>
+              <span>(470) 773-2708</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <span class="material-icons-outlined text-primary text-sm">email</span>
+              <span>events@jonesboro.gov</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6 uppercase text-xs tracking-[0.2em]">Subscribe</h4>
+          <p class="text-slate-400 text-sm mb-4">Stay updated with the latest events and city news.</p>
+          <div class="relative">
+            <input
+              class="w-full bg-slate-800 border-none rounded-full py-3 px-6 text-sm focus:ring-2 focus:ring-primary transition-all"
+              placeholder="Email Address" type="email" />
+            <button class="absolute right-1 top-1 bottom-1 bg-primary px-4 rounded-full">
+              <span class="material-icons-outlined text-sm">send</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+        class="pt-12 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs">
+        <p>© 2026 Jonesboro. All rights reserved.</p>
+        <div class="flex space-x-8 mt-4 md:mt-0">
+          <a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+          <a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

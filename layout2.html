@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Jonesboro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0EA5E9", // Vibrant Blue/Teal
+            "background-light": "#F8FAFC",
+            "background-dark": "#0F172A",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+            sans: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.75rem",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1514924013511-cbf7b3505b4a?q=80&w=2000&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .glass-effect {
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .dark .glass-effect {
+      background: rgba(30, 41, 59, 0.8);
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+  <header
+    class="fixed w-full top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+            <span class="material-icons-outlined text-white">explore</span>
+          </div>
+          <span class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Jonesboro</span>
+        </div>
+        <nav class="hidden md:flex space-x-8 text-sm font-semibold">
+          <a class="text-primary" href="#">Home</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition" href="#">Explore</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition" href="#">Events</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition" href="#">Plan Your Trip</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition" href="#">Contact</a>
+        </nav>
+        <div class="flex items-center space-x-4">
+          <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition" id="theme-toggle">
+            <span class="material-icons-outlined">dark_mode</span>
+          </button>
+          <button
+            class="bg-primary hover:bg-sky-600 text-white px-6 py-2.5 rounded-full font-semibold transition shadow-lg shadow-sky-500/20">
+            Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="pt-20">
+    <section class="relative h-[85vh] flex items-center justify-center hero-gradient text-white">
+      <div class="max-w-4xl mx-auto text-center px-4">
+        <span
+          class="inline-block py-1 px-4 rounded-full bg-white/20 backdrop-blur-sm text-sm font-bold uppercase tracking-widest mb-6">
+          Escape to Paradise
+        </span>
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-8 leading-tight">
+          Discover the Heart of Our City
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+          Immerse yourself in vibrant cultures, historic landmarks, and the hidden gems that make our city unique.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            class="bg-primary hover:bg-sky-600 text-white px-10 py-4 rounded-full text-lg font-bold transition transform hover:scale-105 shadow-xl">
+            Plan Your Visit
+          </button>
+          <button
+            class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-10 py-4 rounded-full text-lg font-bold transition">
+            Watch Video
+          </button>
+        </div>
+      </div>
+      <div class="absolute -bottom-12 left-1/2 -translate-x-1/2 w-full max-w-5xl px-4">
+        <div
+          class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 flex flex-wrap lg:flex-nowrap items-center gap-4 border border-slate-100 dark:border-slate-700">
+          <div class="flex-1 min-w-[200px]">
+            <label class="block text-xs font-bold text-slate-400 uppercase mb-1 ml-1">Destination</label>
+            <div class="relative">
+              <span
+                class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">location_on</span>
+              <input
+                class="w-full pl-10 border-slate-200 dark:border-slate-700 dark:bg-slate-900 rounded-xl focus:ring-primary"
+                placeholder="Where to go?" type="text" />
+            </div>
+          </div>
+          <div class="flex-1 min-w-[200px]">
+            <label class="block text-xs font-bold text-slate-400 uppercase mb-1 ml-1">Activity</label>
+            <div class="relative">
+              <span
+                class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">festival</span>
+              <select
+                class="w-full pl-10 border-slate-200 dark:border-slate-700 dark:bg-slate-900 rounded-xl focus:ring-primary">
+                <option>Select Event Type</option>
+                <option>Cultural</option>
+                <option>Outdoor</option>
+                <option>Food &amp; Drink</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex-1 min-w-[200px]">
+            <label class="block text-xs font-bold text-slate-400 uppercase mb-1 ml-1">When</label>
+            <div class="relative">
+              <span
+                class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">calendar_today</span>
+              <input
+                class="w-full pl-10 border-slate-200 dark:border-slate-700 dark:bg-slate-900 rounded-xl focus:ring-primary"
+                type="date" />
+            </div>
+          </div>
+          <button
+            class="w-full lg:w-auto bg-primary text-white px-8 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition hover:bg-sky-600 self-end">
+            <span class="material-icons-outlined">search</span> Search
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- <section class="mt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div
+          class="group cursor-pointer text-center p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all">
+          <div
+            class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+            <span class="material-icons-outlined text-blue-600 dark:text-blue-400 text-3xl">hotel</span>
+          </div>
+          <h3 class="font-bold">Hotels</h3>
+        </div>
+        <div
+          class="group cursor-pointer text-center p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all">
+          <div
+            class="w-16 h-16 bg-orange-100 dark:bg-orange-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+            <span class="material-icons-outlined text-orange-600 dark:text-orange-400 text-3xl">restaurant</span>
+          </div>
+          <h3 class="font-bold">Dining</h3>
+        </div>
+        <div
+          class="group cursor-pointer text-center p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all">
+          <div
+            class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+            <span class="material-icons-outlined text-emerald-600 dark:text-emerald-400 text-3xl">directions_bike</span>
+          </div>
+          <h3 class="font-bold">Activities</h3>
+        </div>
+        <div
+          class="group cursor-pointer text-center p-6 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all">
+          <div
+            class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+            <span class="material-icons-outlined text-purple-600 dark:text-purple-400 text-3xl">museum</span>
+          </div>
+          <h3 class="font-bold">History</h3>
+        </div>
+      </div>
+    </section> -->
+    <section class="mt-12 py-20 bg-slate-50 dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <span class="text-primary font-bold uppercase tracking-widest text-sm">Don't Miss Out</span>
+            <h2 class="text-4xl font-extrabold mt-2 dark:text-white">Upcoming Events</h2>
+          </div>
+          <a class="text-primary font-bold flex items-center gap-1 hover:gap-3 transition-all" href="#">
+            View All Events <span class="material-icons-outlined">arrow_forward</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div
+            class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col md:flex-row group hover:shadow-xl transition-shadow">
+            <div class="md:w-1/3 relative overflow-hidden">
+              <img alt="Lunar New Year Celebration"
+                class="h-full w-full object-cover group-hover:scale-110 transition duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoK3MdgbJ1zBMyJWAAEYdKhodSID9ted50uDw9nDiAo-Zdix_bRbN3msVTPrb2eNt9elY24F1rXeYo7Xb3eCtBDcKttQIBZwvP-MvgsMI_43NUxmMEEKZEsfjRKqICa_eIyA6Ia6yHH110da2IJNAVKSfW_zISR0sh7RpIcmImQcSShF4en5_PeP6vQdJ7xzNBVVkpTCOGbYLpSHobYE0pA_mVxS6LR0j59WZckk7aN6LnqwJ0QW5DhgH9cSkq6Gy7oOe51DJgqU8w" />
+              <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-lg font-bold text-sm">FEB 14
+              </div>
+            </div>
+            <div class="p-8 md:w-2/3 flex flex-col justify-between">
+              <div>
+                <h3 class="text-2xl font-bold mb-3 dark:text-white">Lunar New Year 2026</h3>
+                <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-sm mb-4">
+                  <div class="flex items-center gap-1"><span class="material-icons-outlined text-sm">location_on</span>
+                    Main Hall</div>
+                  <div class="flex items-center gap-1"><span class="material-icons-outlined text-sm">schedule</span>
+                    10:00 AM</div>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                  Experience the vibrant energy of the New Year with live performances, traditional food, and
+                  family-friendly workshops.
+                </p>
+              </div>
+              <button
+                class="bg-primary/10 hover:bg-primary text-primary hover:text-white px-6 py-2 rounded-xl font-bold transition self-start">
+                Learn More
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col md:flex-row group hover:shadow-xl transition-shadow">
+            <div class="md:w-1/3 relative overflow-hidden">
+              <img alt="Black History Month"
+                class="h-full w-full object-cover group-hover:scale-110 transition duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3K08hlfn9HYC8y8rnheDANxstoTC-Ul6bPtElU4U2hvEk9qb6OFPtArO_RRJ4uYKz7_OktfHEEt6YeIURcC5DfxSBkKxgrzndYYIxSM8fkx-xzKrVqgDybJOHX4Vhrs0QdQ5whdnjQAsGBq2NbBRJ8VQrQg8WLveYwEYVSiWCWfUoOO4xx_AWlG2u9bgGCFu27vtL3u9u3Up0sP2U8z3e63zrBt9bR_wGvsR63DT-jzWy0L5ugJJBZNvwPmg1H-UAjFEA7DeNJp-F" />
+              <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-lg font-bold text-sm">FEB 01
+              </div>
+            </div>
+            <div class="p-8 md:w-2/3 flex flex-col justify-between">
+              <div>
+                <h3 class="text-2xl font-bold mb-3 dark:text-white">Black History Month</h3>
+                <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400 text-sm mb-4">
+                  <div class="flex items-center gap-1"><span class="material-icons-outlined text-sm">location_on</span>
+                    City Center</div>
+                  <div class="flex items-center gap-1"><span class="material-icons-outlined text-sm">schedule</span>
+                    2:00 PM</div>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                  A celebration of history, art, and achievement through community storytelling and gallery exhibitions.
+                </p>
+              </div>
+              <button
+                class="bg-primary/10 hover:bg-primary text-primary hover:text-white px-6 py-2 rounded-xl font-bold transition self-start">
+                Learn More
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-primary font-bold uppercase tracking-widest text-sm">Local Favorites</span>
+        <h2 class="text-4xl md:text-5xl font-extrabold mt-3 dark:text-white">Top Destinations</h2>
+        <p class="text-slate-500 mt-4 max-w-2xl mx-auto text-lg">Curated spots that define our city's soul. From hidden
+          parks to iconic skylines.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/5] shadow-2xl">
+          <img alt="The Sky Bridge" class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdwEdNGbAx-DSSmCKf7cvR92fO4BZF0R20ZDpNSRI-j183F746c63oHQ4lYcEjq-Pa6WxUj5T9-doKIlQoxW5i87sz38TaZjvcczXPkMagEQuiNtP4EfMRlyQhtonmx0qLshvcN9nJjvCT1hLQXyBcyWbtKKYCj719WlvrMxiwhuh1xdT_86Br2oWsGHYAbbcRAEjyQipP0_71lzL5etOBAfxYrC7rPbJqu7MxMxMUPtx6W9QUtHY5f3az3VFCokvI2P16R33stRR7" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+            <h4 class="text-2xl font-bold mb-1">The Sky Bridge</h4>
+            <p class="text-slate-300 text-sm mb-4">Panoramic views of the waterfront</p>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1 text-sm font-bold"><span
+                  class="material-icons-outlined text-yellow-400 text-sm">star</span> 4.9 (2k+)</span>
+              <span
+                class="material-icons-outlined group-hover:translate-x-2 transition cursor-pointer">arrow_circle_right</span>
+            </div>
+          </div>
+        </div>
+        <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/5] shadow-2xl">
+          <img alt="Old Town Square" class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ5rwi1yw1YrOe-6Wdg4go9iof3xfwSzYE7KZrpUNpolfhx7xhh5fCXXZ1BWxC2Cj2jiKIiIEqBH95hKPlYU6B1zLKOJcE9jQPhKusSuk6bMjSAoNx_kL81dgZPbUYyVMPGM_wb4q1dcV0H1N-tfhyhPSKOVCs7QmtyVu_alpk28V7qj3gB6DC1kX9NT2TzkihglXRM0rqkYu98EM9SxzvvtVU3fbO86vTjXtWohmCQzLMPvDtvSFaIbPGfji14VbFuEcT_t-CU4Qb" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+            <h4 class="text-2xl font-bold mb-1">Old Town Square</h4>
+            <p class="text-slate-300 text-sm mb-4">Historic architecture and cozy cafes</p>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1 text-sm font-bold"><span
+                  class="material-icons-outlined text-yellow-400 text-sm">star</span> 4.8 (1.5k+)</span>
+              <span
+                class="material-icons-outlined group-hover:translate-x-2 transition cursor-pointer">arrow_circle_right</span>
+            </div>
+          </div>
+        </div>
+        <div class="group relative rounded-[2.5rem] overflow-hidden aspect-[4/5] shadow-2xl">
+          <img alt="Central Botanical" class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI4cZoyQBADgTn4-AhDLIXUX7jqNwha5mWt86r50bhw-okOvXyTdeMF0gIR3DRG4g868eAoik8IRCtieu4tbL4NegzdkiOlRsHRd0uuWvD0saasDeTf6d5hIAMrNjja5bJAwh4_BJGBRgFLfEKtvvQz7hCqFML3pW8fa8nUhxWCA_o32k7lrygsZ_y0NFBd5SFANOgC6YDE2agHRWbtzmdpGE19qqdb01E3o6Dmx73D5dLTO7cALlfzPlxgHhDOYSVoMcbFIilltzz" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
+            <h4 class="text-2xl font-bold mb-1">Central Botanical</h4>
+            <p class="text-slate-300 text-sm mb-4">A lush escape in the concrete jungle</p>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-1 text-sm font-bold"><span
+                  class="material-icons-outlined text-yellow-400 text-sm">star</span> 4.9 (3.2k+)</span>
+              <span
+                class="material-icons-outlined group-hover:translate-x-2 transition cursor-pointer">arrow_circle_right</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-20 bg-slate-50 dark:bg-slate-900/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-extrabold mb-12 dark:text-white">Our Leadership Team</h2>
+        <div class="flex flex-wrap justify-center gap-12">
+          <div class="w-40">
+            <img alt="John Lampl"
+              class="w-32 h-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg mx-auto mb-4 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8w3qkW_kP5sqb4MVSel9SnLD6yEvHvcFFovkYpvSN8Y_dP7pkiYUnUwcr_WwnxyBLYZduNDhZS3rzJquJfYfTqDZAh_K81kUN3kpcpMjnrTGIrXRR7TI0o459KmzfcR3pQDCco0vg68d5274kBaw1KrQmynNXdEyb3jeREZGAy7j632CXGxJGHuDlxjH5n9fX7RwHH9Yd7ELSIPLAf56sETFhoalky9TDLAAjJWWOXHRswoFCgZZOdQEHchdQLyzRmOdErLv2-Ho9" />
+            <h4 class="font-bold dark:text-white">Lorem ispum</h4>
+            <p class="text-slate-500 text-sm">Mayor</p>
+          </div>
+          <div class="w-40">
+            <img alt="Khoa Vuong"
+              class="w-32 h-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg mx-auto mb-4 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCONdPrqwLM2HzQXsDwXqqpXAzsM6HyqdVAgqwzhbqmP6Zj87taJ80XBUskAQJVwHf2aGskzr_MmULGXFsrJ8Td9gJaAHZ7c4MC1usv5Xl3-olTAzLzBGLGbyofwH4WMOS0oyeOob1lJsR6wnHg5vhPx3JGJ_1e0GTu0sNc0LWmixZckEbR3BlG2QHsO0zRWuo_jSqAOncvznsb2kbmkfNkhe_kCdIPVWIt_lANRyQs2YxT41nRkLbrVYCGZZoK_ssGJ4xzPzCekfiH" />
+            <h4 class="font-bold dark:text-white">Lorem ispum</h4>
+            <p class="text-slate-500 text-sm">Council Member</p>
+          </div>
+          <div class="w-40">
+            <img alt="Lana J. Labay"
+              class="w-32 h-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg mx-auto mb-4 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuChGPww3BnQpe1Fkl2vzed2QTaGeCu2oQqvQc5EAXRU7mnIZeILfB0jQglSKhSyN3aEOJgKuRtI-whTm2tne9mDJ42mrFYjv40n8g9i1DTZO0K9Qvi4P3bW6ofiUqFa37c56HXkW-bFCiOcAmAxcDRUjErcaP7s2-3Ou01J-t7Sy-FlqBzZ83afsxb2P1PsEg5v4H-DH_4FyRkuywrM6fWngLhPDeCr0ofjeWUHawRjAWo7_mSJ8yz4jHisKbCF4r-UcolazrX6dbLm" />
+            <h4 class="font-bold dark:text-white">Lorem ispum</h4>
+            <p class="text-slate-500 text-sm">Council Member</p>
+          </div>
+          <div class="w-40">
+            <img alt="Wayne Collins"
+              class="w-32 h-32 rounded-full border-4 border-white dark:border-slate-800 shadow-lg mx-auto mb-4 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuD30e-nJDuMTjl4-iKvbLU8Sq0O4WmAQ1MNtF58Cdr5hg6O-gQLRABEdJJiEIqdaLP4oFzWTXvg8wN3NyqhHzSEqxEDgOMCIffXnVM87wNAkeJZaRdUyzlCZk29I_D5dYzMUVY9GnVX7Oitfo4a8Skugy9pPEJBcvAtHgVb8vwgP7m6W0t51aPPuClcvERxDvO7CqZ-CjSvg5Ob-O3bmhQRdU5mpWhkMVYSv1Ct40XfLXjZXRJZrGrmyndNZvfC2E8JV3fyGzFtImhp" />
+            <h4 class="font-bold dark:text-white">Lorem ispum</h4>
+            <p class="text-slate-500 text-sm">Council Member</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="bg-primary rounded-[3rem] p-12 md:p-20 relative overflow-hidden shadow-2xl">
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 bg-white transform skew-x-12 translate-x-20"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+          <div class="text-white md:w-1/2">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">Ready for your next adventure?</h2>
+            <p class="text-sky-100 text-xl font-light">Join our newsletter to receive exclusive travel tips, event
+              notifications, and special offers directly in your inbox.</p>
+          </div>
+          <div class="w-full md:w-auto">
+            <form class="flex flex-col sm:flex-row gap-4">
+              <input class="px-8 py-4 rounded-full text-slate-900 w-full md:w-80 focus:ring-sky-300 border-none"
+                placeholder="Your email address" type="email" />
+              <button
+                class="bg-slate-900 text-white hover:bg-slate-800 px-10 py-4 rounded-full font-bold transition">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+        <div>
+          <div class="flex items-center space-x-2 mb-8">
+            <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+              <span class="material-icons-outlined text-white">explore</span>
+            </div>
+            <span class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Jonesboro</span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
+            The official tourism authority dedicated to showcasing the vibrant culture and beauty of our city.
+          </p>
+          <div class="flex space-x-4">
+            <a class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition"
+              href="#"><span class="material-icons-outlined text-sm">facebook</span></a>
+            <a class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition"
+              href="#"><span class="material-icons-outlined text-sm">photo_camera</span></a>
+            <a class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition"
+              href="#"><span class="material-icons-outlined text-sm">movie</span></a>
+          </div>
+        </div>
+        <div>
+          <h5 class="font-bold text-lg mb-8 dark:text-white">Explore</h5>
+          <ul class="space-y-4 text-slate-500 dark:text-slate-400">
+            <li><a class="hover:text-primary transition" href="#">Top Destinations</a></li>
+            <li><a class="hover:text-primary transition" href="#">Events Calendar</a></li>
+            <li><a class="hover:text-primary transition" href="#">Tours &amp; Activities</a></li>
+            <li><a class="hover:text-primary transition" href="#">Travel Guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold text-lg mb-8 dark:text-white">Plan Your Visit</h5>
+          <ul class="space-y-4 text-slate-500 dark:text-slate-400">
+            <li><a class="hover:text-primary transition" href="#">Accommodation</a></li>
+            <li><a class="hover:text-primary transition" href="#">Getting Around</a></li>
+            <li><a class="hover:text-primary transition" href="#">Visitor Center</a></li>
+            <li><a class="hover:text-primary transition" href="#">Accessibility</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold text-lg mb-8 dark:text-white">Contact Us</h5>
+          <ul class="space-y-4 text-slate-500 dark:text-slate-400">
+            <li class="flex items-center gap-3">
+              <span class="material-icons-outlined text-primary text-sm">place</span>
+              100 Main St, City Center
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="material-icons-outlined text-primary text-sm">phone</span>
+              (470) 773-2708
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="material-icons-outlined text-primary text-sm">email</span>
+              visit@jonesboro.gov
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="border-t border-slate-100 dark:border-slate-800 pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+        <p>© 2024 Destina Tourism Authority. All rights reserved.</p>
+        <div class="flex gap-8">
+          <a class="hover:text-primary" href="#">Privacy Policy</a>
+          <a class="hover:text-primary" href="#">Terms of Service</a>
+          <a class="hover:text-primary" href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const icon = themeToggle.querySelector('.material-icons-outlined');
+      icon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+    });
+  </script>
+
+</body>
+
+</html>
